@@ -16,6 +16,17 @@ IBM Bobを使って[プランファイル]([izu-explorer-plan.md](https://github
 - **お茶と食べ物のマリアージュイベント**
   - お茶と海産物
 ```
+## 観光マップ例
+<img width="1119" height="900" alt="image" src="https://github.com/kolinz/ibm-bob-hackathon-2026-izu-explorer/blob/main/docs/touristmap.png" />
+
+## izu-champion badge例
+<img width="1119" height="900" alt="image" src="https://github.com/kolinz/ibm-bob-hackathon-2026-izu-explorer/blob/main/docs/badge.png" />
+
+## リコメンド例
+<img width="1119" height="900" alt="image" src="https://github.com/kolinz/ibm-bob-hackathon-2026-izu-explorer/blob/main/docs/recommend.png" />
+
+## リコメンドされたグルメマップ例
+<img width="1119" height="900" alt="image" src="https://github.com/kolinz/ibm-bob-hackathon-2026-izu-explorer/blob/main/docs/foodmap.png" />
 
 ---
 
