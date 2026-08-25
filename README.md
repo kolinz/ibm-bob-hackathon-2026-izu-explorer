@@ -82,7 +82,7 @@ npm install
 `.env.example` をコピーして `.env` を作成します。
 
 ```bash
-cp .env.example .env
+cp env.example .env
 ```
 
 `.env` を開き、必要に応じて編集します。
