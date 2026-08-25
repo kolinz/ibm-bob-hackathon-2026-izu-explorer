@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>IZU Explorer — 伊豆観光アプリ</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <!-- アプリCSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="app-header">
+    <h1>🌊 IZU Explorer</h1>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="app-main">
+
+    <!-- タブ1: 観光ルートMAP -->
+    <section id="tab-map" class="tab-content active">
+      <div id="map-root"></div>
+    </section>
+
+    <!-- タブ2: スタンプラリー -->
+    <section id="tab-stamp" class="tab-content">
+      <div id="stamp-root"></div>
+    </section>
+
+    <!-- タブ3: グルメマップ -->
+    <section id="tab-gourmet" class="tab-content">
+      <div id="gourmet-root"></div>
+    </section>
+
+    <!-- タブ4: Izu-Championバッジ -->
+    <section id="tab-badge" class="tab-content">
+      <div id="badge-root"></div>
+    </section>
+
+  </main>
+
+  <!-- ボトムナビゲーション -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="map">
+      <span class="nav-icon">🗺️</span>
+      ルートMAP
+    </button>
+    <button class="nav-btn" data-tab="stamp">
+      <span class="nav-icon">🏛️</span>
+      スタンプ
+    </button>
+    <button class="nav-btn" data-tab="gourmet">
+      <span class="nav-icon">🍜</span>
+      グルメ
+    </button>
+    <button class="nav-btn" data-tab="badge">
+      <span class="nav-icon">🏆</span>
+      バッジ
+    </button>
+  </nav>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- アプリJS -->
+  <script src="app.js"></script>
+
+</body>
+</html>

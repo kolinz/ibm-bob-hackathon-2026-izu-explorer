@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IZU Explorer — 管理画面</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 管理画面固有スタイル */
+    .admin-header { background: var(--primary-dark); }
+    .admin-nav {
+      display: flex;
+      gap: 4px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      position: sticky;
+      top: var(--header-height);
+      z-index: 99;
+    }
+    .admin-nav .nav-tab {
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .admin-nav .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .admin-section { display: none; padding: 16px; }
+    .admin-section.active { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg); font-weight: 700; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 700; color: var(--primary); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+    .admin-map { height: 250px; border-radius: var(--radius); margin-bottom: 10px; }
+    #login-screen { display:flex; align-items:center; justify-content:center; min-height:100vh; background:var(--bg); }
+    .login-box { background:var(--surface); padding:32px; border-radius:var(--radius); box-shadow:var(--shadow); width:320px; text-align:center; }
+    .login-box h2 { margin-bottom:20px; color:var(--primary); }
+  </style>
+</head>
+<body>
+
+  <!-- ログイン画面 -->
+  <div id="login-screen">
+    <div class="login-box">
+      <h2>🔑 管理画面ログイン</h2>
+      <div class="form-group">
+        <label class="form-label">管理キー</label>
+        <input type="password" class="form-input" id="admin-key-input" placeholder="管理キーを入力">
+      </div>
+      <button class="btn btn-primary btn-block" id="login-btn">ログイン</button>
+      <p id="login-error" style="color:var(--danger);font-size:0.85rem;margin-top:10px"></p>
+    </div>
+  </div>
+
+  <!-- 管理画面本体（ログイン後に表示） -->
+  <div id="admin-app" style="display:none">
+    <header class="app-header admin-header">
+      <h1>⚙️ IZU Explorer 管理画面</h1>
+    </header>
+
+    <div class="admin-nav" id="admin-nav">
+      <button class="nav-tab active" data-section="stats">📊 統計</button>
+      <button class="nav-tab" data-section="spots">🏛️ スポット</button>
+      <button class="nav-tab" data-section="restaurants">🍜 飲食店</button>
+      <button class="nav-tab" data-section="badges">🏆 バッジ</button>
+      <button class="nav-tab" data-section="gifts">🎁 プレゼント</button>
+    </div>
+
+    <div style="padding-top:var(--header-height)">
+
+      <!-- 統計 -->
+      <div id="section-stats" class="admin-section active">
+        <h2 class="section-title">📊 利用統計</h2>
+        <div class="stats-grid" id="stats-cards"></div>
+        <h3 class="section-title">バッジ取得ランキング</h3>
+        <table><thead><tr><th>バッジ</th><th>取得数</th></tr></thead>
+          <tbody id="badge-ranking"></tbody>
+        </table>
+      </div>
+
+      <!-- スポット管理 -->
+      <div id="section-spots" class="admin-section">
+        <h2 class="section-title">🏛️ 観光スポット管理</h2>
+        <button class="btn btn-primary btn-sm" id="btn-add-spot" style="margin-bottom:12px">＋ スポット追加</button>
+        <div id="spot-form-area"></div>
+        <div style="overflow-x:auto">
+          <table><thead><tr><th>ID</th><th>名前</th><th>カテゴリ</th><th>ポイント</th><th>操作</th></tr></thead>
+            <tbody id="spot-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 飲食店管理 -->
+      <div id="section-restaurants" class="admin-section">
+        <h2 class="section-title">🍜 飲食店管理</h2>
+        <button class="btn btn-primary btn-sm" id="btn-add-restaurant" style="margin-bottom:12px">＋ 飲食店追加</button>
+        <div id="restaurant-form-area"></div>
+        <div style="overflow-x:auto">
+          <table><thead><tr><th>ID</th><th>名前</th><th>カテゴリ</th><th>価格帯</th><th>操作</th></tr></thead>
+            <tbody id="restaurant-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- バッジ管理 -->
+      <div id="section-badges" class="admin-section">
+        <h2 class="section-title">🏆 バッジ管理</h2>
+        <button class="btn btn-primary btn-sm" id="btn-add-badge" style="margin-bottom:12px">＋ バッジ追加</button>
+        <div id="badge-form-area"></div>
+        <div style="overflow-x:auto">
+          <table><thead><tr><th>ID</th><th>アイコン</th><th>名前</th><th>条件</th><th>操作</th></tr></thead>
+            <tbody id="badge-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- プレゼント管理 -->
+      <div id="section-gifts" class="admin-section">
+        <h2 class="section-title">🎁 プレゼント管理</h2>
+        <button class="btn btn-primary btn-sm" id="btn-add-gift" style="margin-bottom:12px">＋ プレゼント追加</button>
+        <div id="gift-form-area"></div>
+        <div style="overflow-x:auto">
+          <table><thead><tr><th>ID</th><th>名前</th><th>必要pt</th><th>有効</th><th>操作</th></tr></thead>
+            <tbody id="gift-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="admin.js"></script>
+</body>
+</html>

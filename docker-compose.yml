@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - izu_data:/data
+    environment:
+      - PORT=3000
+      - DB_PATH=/data/izu.db
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ADMIN_KEY=${ADMIN_KEY:-admin123}
+    restart: unless-stopped
+
+volumes:
+  izu_data:
