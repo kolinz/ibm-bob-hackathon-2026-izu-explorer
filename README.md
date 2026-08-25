@@ -19,6 +19,9 @@ IBM Bobを使って[プランファイル]([izu-explorer-plan.md](https://github
 ## 観光マップ例
 <img width="1119" height="900" alt="image" src="https://github.com/kolinz/ibm-bob-hackathon-2026-izu-explorer/blob/main/docs/touristmap.png" />
 
+## スタンプ例
+<img width="1119" height="900" alt="image" src="https://github.com/kolinz/ibm-bob-hackathon-2026-izu-explorer/blob/main/docs/points.png" />
+
 ## izu-champion badge例
 <img width="1119" height="900" alt="image" src="https://github.com/kolinz/ibm-bob-hackathon-2026-izu-explorer/blob/main/docs/badge.png" />
 
